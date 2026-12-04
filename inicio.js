@@ -1,9 +1,5 @@
-// Archivo: inicio.js
-// Proyecto: Tienda de Libros
-// Para qué sirve: Controla el funcionamiento de la página de inicio. Muestra los libros destacados y maneja los botones del inicio.
-// Integrantes: Merari Martinez -
 if (!sessionStorage.getItem("usuarioActual")) {
-  alert("Debes iniciar sesión primero");
+  alert("You must log in first");
   window.location.href = "login.html";
 }
 
@@ -17,7 +13,7 @@ let alumnoActual;
 try {
   usuariosGuardados = JSON.parse(localStorage.getItem("usuarios") || "[]");
 } catch {
-  datosAlumno.textContent = "No se pudieron cargar los datos del alumno.";
+  datosAlumno.textContent = "Student data could not be loaded.";
 }
 
 if (Array.isArray(usuariosGuardados)) {
@@ -43,7 +39,7 @@ if (Array.isArray(usuariosGuardados)) {
       try {
         localStorage.setItem("usuarios", JSON.stringify(usuariosGuardados));
       } catch {
-        alert("No se pudieron guardar los datos. Inténtalo de nuevo.");
+        alert("Data could not be saved. Please try again.");
         return;
       }
 
@@ -53,10 +49,10 @@ if (Array.isArray(usuariosGuardados)) {
       filtrarLibros();
     });
   } else {
-    datosAlumno.textContent = "No se encontraron los datos del alumno.";
+    datosAlumno.textContent = "Student data not found.";
   }
 } else if (!datosAlumno.textContent) {
-  datosAlumno.textContent = "No se encontraron los datos del alumno.";
+  datosAlumno.textContent = "Student data not found.";
 }
 
 function mostrarDatosAlumno() {
@@ -67,16 +63,16 @@ function mostrarDatosAlumno() {
     alumnoActual.apellidoM
   ].filter(Boolean).join(" ");
   const especialidades = {
-    "1": "Programación",
-    "2": "Ventas",
-    "3": "Alimentos y bebidas",
-    "4": "Robótica"
+    "1": "Programming",
+    "2": "Sales",
+    "3": "Food and beverages",
+    "4": "Robotics"
   };
   const semestreRegistrado = String(alumnoActual.semestre || "");
   const datos = [
-    ["Nombre", nombreCompleto || "No disponible"],
-    ["Semestre", semestreRegistrado ? `${semestreRegistrado}°` : "No registrado"],
-    ["Especialidad", especialidades[alumnoActual.especialidad] || alumnoActual.especialidad || "No registrada"]
+    ["Name", nombreCompleto || "Not available"],
+    ["Semester", semestreRegistrado ? `${semestreRegistrado}°` : "Not registered"],
+    ["Specialty", especialidades[alumnoActual.especialidad] || alumnoActual.especialidad || "Not registered"]
   ];
 
   datos.forEach(([etiqueta, valor]) => {
@@ -98,7 +94,7 @@ function filtrarLibros() {
   });
 
   const mensaje = document.getElementById("mensajeSemestre");
-  mensaje.textContent = "Todavía no hay libros agregados para este semestre.";
+  mensaje.textContent = "There are no books added for this semester yet.";
   mensaje.hidden = hayLibros;
 }
 
@@ -136,7 +132,7 @@ function mostrarCarrito() {
     const eliminar = document.createElement("button");
     eliminar.type = "button";
     eliminar.className = "boton-eliminar";
-    eliminar.textContent = "Eliminar";
+    eliminar.textContent = "Delete";
     eliminar.addEventListener("click", () => {
       const carritoActualizado = obtenerCarrito()
         .filter(item => item.id !== libro.id);
@@ -158,7 +154,7 @@ document.querySelectorAll(".agregar").forEach(boton => {
     const libro = carrito.find(item => item.id === id);
 
     if (libro) {
-      alert("ya agregaste este libro, ya no puedes agregarlo de nuevo.");
+      alert("You already added this book, you cannot add it again.");
       return;
     }
 
@@ -178,5 +174,7 @@ document.getElementById("vaciarCarrito").addEventListener("click", () => {
   localStorage.removeItem("carrito");
   mostrarCarrito();
 });
+
+mostrarCarrito();
 
 mostrarCarrito();
