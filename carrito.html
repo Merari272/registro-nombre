@@ -1,0 +1,162 @@
+<!-- Archivo: carrito.html -->
+<!-- Proyecto: Tienda de Libros -->
+<!-- Para qué sirve: Muestra los libros que el usuario agregó al carrito, el total a pagar y el botón para ir a pago. -->
+<!-- Integrantes: Merari Martinez -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Libros en venta</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="tienda">
+    <header class="encabezado-libreria">
+      <div class="barra-superior">
+        <section id="datosAlumno" class="datos-alumno" aria-label="Datos del alumno"></section>
+        <a class="boton-inicio" href="login.html" aria-label="Ir a iniciar sesión">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.75v-6h-5.5v6H4.5A1.5 1.5 0 0 1 3 19.5z"/>
+          </svg>
+          <span>Iniciar sesión</span>
+        </a>
+      </div>
+      <form id="formularioCompletarPerfil" class="formulario-perfil" hidden>
+        <p>Completa estos datos para mostrarlos en tu perfil:</p>
+        <label>Semestre
+          <select id="perfilSemestre" required>
+            <option value="" selected disabled>Selecciona</option>
+            <option value="1">1er semestre</option>
+            <option value="2">2do semestre</option>
+            <option value="3">3er semestre</option>
+          </select>
+        </label>
+        <label>Turno
+          <select id="perfilTurno" required>
+            <option value="" selected disabled>Selecciona</option>
+            <option value="1">Matutino</option>
+            <option value="2">Vespertino</option>
+          </select>
+        </label>
+        <label>Especialidad
+          <select id="perfilEspecialidad" required>
+            <option value="" selected disabled>Selecciona</option>
+            <option value="1">Programación</option>
+            <option value="2">Ventas</option>
+            <option value="3">Alimentos y bebidas</option>
+            <option value="4">Robótica</option>
+          </select>
+        </label>
+        <button type="submit">Guardar datos</button>
+      </form>
+      <h1>Librería escolar</h1>
+      <p>Libros disponibles para tu semestre</p>
+    </header>
+
+    <div class="catalogo">
+      <article class="producto" data-semestre="3">
+        <img src="imagenes/pensamiento-matematico.jpeg" alt="Portada de Temas selectos de matemáticas 2">
+        <h3>PENSAMIENTO MATEMÁTICO - $240</h3>
+        <button class="agregar" data-id="1" data-nombre="Pensamiento Matemático" data-precio="240" data-imagen="imagenes/pensamiento-matematico.jpeg">Agregar</button>
+      </article>
+
+      <article class="producto" data-semestre="3">
+        <img src="imagenes/ingles-v.jpeg" alt="Portada de Boarding Pass 5">
+        <h3>INGLÉS V - $240</h3>
+        <button class="agregar" data-id="2" data-nombre="Inglés V" data-precio="240" data-imagen="imagenes/ingles-v.jpeg">Agregar</button>
+      </article>
+
+      <article class="producto" data-semestre="3">
+        <img src="imagenes/conciencia-historica.jpeg" alt="Portada de Conciencia Histórica I">
+        <h3>CONCIENCIA HISTÓRICA II - $240</h3>
+        <button class="agregar" data-id="3" data-nombre="Conciencia Histórica II" data-precio="240" data-imagen="imagenes/conciencia-historica.jpeg">Agregar</button>
+      </article>
+
+      <article class="producto" data-semestre="3">
+        <img src="imagenes/energia-procesos.jpeg" alt="Portada de La energía en los procesos de la vida diaria">
+        <h3>La energía en los procesos de la vida diaria      - $240</h3>
+        <button class="agregar" data-id="4" data-nombre="La energía en los procesos de la vida diaria" data-precio="240" data-imagen="imagenes/energia-procesos.jpeg">Agregar</button>
+      </article>
+
+      <article class="producto" data-semestre="3">
+        <img src="imagenes/aplicaciones-administracion.jpeg" alt="Portada de Aplicaciones de la Administración">
+        <h3>APLICACIONES DE LA ADMINISTRACIÓN - $250</h3>
+        <button class="agregar" data-id="5" data-nombre="Aplicaciones de la Administración" data-precio="250" data-imagen="imagenes/aplicaciones-administracion.jpeg">Agregar</button>
+      </article>
+    </div>
+    <p id="mensajeSemestre" class="mensaje-semestre" hidden>
+      Todavía no hay libros agregados para este semestre.
+    </p>
+
+  <section class="carrito-panel">
+    <h2>Carrito</h2>
+    <div id="listaCarrito"></div>
+    <h3 id="total">Total: $0</h3>
+    <div class="acciones-carrito">
+      <button id="vaciarCarrito">Vaciar carrito</button>
+      <button id="comprarCarrito" class="boton-comprar">Comprar</button>
+    </div>
+  </section>
+  </main>
+
+  <div id="modalPago" class="modal-pago" role="dialog" aria-modal="true" aria-labelledby="tituloPago" hidden>
+    <section class="panel-pago" aria-labelledby="tituloPago">
+      <button type="button" id="cerrarModal" class="cerrar" aria-label="Cerrar">&times;</button>
+      <h2 id="tituloPago">Elige un método de pago</h2>
+      <p id="totalPagar">Total: $0</p>
+      <div id="opcionesPago" class="opciones-pago">
+        <button type="button" class="metodo-pago" data-metodo="efectivo">Efectivo</button>
+        <button type="button" class="metodo-pago" data-metodo="transferencia">Transferencia</button>
+        <button type="button" class="metodo-pago" data-metodo="tarjeta">Tarjeta</button>
+      </div>
+      <section id="detallePago" hidden>
+        <button type="button" id="volverMetodos" class="volver-metodos">Volver a métodos de pago</button>
+        <h3 id="tituloMetodo"></h3>
+        <p id="instruccionesPago"></p>
+        <form id="formularioPago" hidden>
+          <fieldset id="camposEfectivo" class="campos-pago" hidden disabled>
+            <label for="nombreEfectivo">Nombre completo</label>
+            <input type="text" id="nombreEfectivo" autocomplete="name" required>
+            <label for="telefonoEfectivo">Teléfono de contacto</label>
+            <input type="tel" id="telefonoEfectivo" autocomplete="tel" required>
+          </fieldset>
+          <fieldset id="camposTransferencia" class="campos-pago" hidden disabled>
+            <label for="titularTransferencia">Nombre del titular de la cuenta</label>
+            <input type="text" id="titularTransferencia" autocomplete="name" required>
+            <label for="referenciaTransferencia">Folio o referencia de transferencia</label>
+            <input type="text" id="referenciaTransferencia" required>
+          </fieldset>
+          <fieldset id="camposTarjeta" class="campos-pago" hidden disabled>
+            <label for="nombreTarjeta">Nombre en la tarjeta</label>
+            <input type="text" id="nombreTarjeta" autocomplete="cc-name" required>
+            <label for="numTarjeta">Número de tarjeta</label>
+            <input type="text" id="numTarjeta" inputmode="numeric" autocomplete="cc-number" maxlength="19" pattern="[0-9 ]{13,19}" required>
+          </fieldset>
+          <button type="submit" id="btnPagarAhora">Confirmar pedido</button>
+        </form>
+        <p class="aviso-pago">Este sitio no procesa cobros; la librería confirmará el pago.</p>
+      </section>
+      <section id="ticketCompra" class="ticket-compra" aria-labelledby="tituloTicket" hidden>
+        <h3 id="tituloTicket">Comprobante de pedido</h3>
+        <p><strong>Folio:</strong> <span id="folioTicket"></span></p>
+        <p><strong>Fecha:</strong> <span id="fechaTicket"></span></p>
+        <p><strong>Método de pago:</strong> <span id="metodoTicket"></span></p>
+        <p id="datosClienteTicket" hidden><strong>Datos:</strong> <span id="detalleClienteTicket"></span></p>
+        <h4>Libros incluidos</h4>
+        <ul id="librosTicket"></ul>
+        <p><strong>Total:</strong> <span id="totalTicket"></span></p>
+        <p class="aviso-ticket">Presenta este comprobante al recoger tus libros. El personal verificará el pedido y el estado del pago antes de entregarlos.</p>
+        <p id="estadoPagoTicket" class="aviso-pago"></p>
+        <div class="acciones-ticket">
+          <button type="button" id="cerrarTicket">Cerrar</button>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="catalogo.js"></script>
+  <script src="carrito.js"></script>
+  <script src="pago.js"></script>
+</body>
+</html>
