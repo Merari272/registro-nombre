@@ -1,14 +1,8 @@
-<!--
-  Archivo: inicio.html
-  Proyecto: Tienda de Libros
-  Para qué sirve: Es la página de inicio, aquí se ven los libros de la tienda.
-  Integrante: Merari Martinez
--->
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Libros en venta</title>
+  <title>Books for sale</title>
   <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -16,183 +10,186 @@
   <main class="tienda">
     <header class="encabezado-libreria">
       <div class="barra-superior">
-        <section id="datosAlumno" class="datos-alumno" aria-label="Datos del alumno"></section>
-        <a class="boton-cerrarsesion" href="login.html" aria-label="Ir a iniciar sesión">
+        <section id="datosAlumno" class="datos-alumno" aria-label="Student data"></section>
+        <a class="boton-cerrarsesion" href="login.html" aria-label="Go to login">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-4.75v-6h-5.5v6H4.5A1.5 1.5 0 0 1 3 19.5z"/>
           </svg>
-          <span>Cerrar sesión</span>
+          <span>Logout</span>
         </a>
       </div>
       <form id="formularioCompletarPerfil" class="formulario-perfil" hidden>
-        <p>Completa estos datos para mostrarlos en tu perfil:</p>
-        <label>Semestre
+        <p>Complete this information to show it on your profile:</p>
+        <label>Semester
           <select id="perfilSemestre" required>
-            <option value="" selected disabled>Selecciona</option>
-            <option value="1">1er semestre</option>
-            <option value="2">2do semestre</option>
-            <option value="3">3er semestre</option>
+            <option value="" selected disabled>Select</option>
+            <option value="1">1st semester</option>
+            <option value="2">2nd semester</option>
+            <option value="3">3rd semester</option>
           </select>
         </label>
-        <label>Especialidad
+        <label>Specialty
           <select id="perfilEspecialidad" required>
-            <option value="" selected disabled>Selecciona</option>
-            <option value="1">Programación</option>
-            <option value="2">Ventas</option>
-            <option value="3">Alimentos y bebidas</option>
-            <option value="4">Robótica</option>
+            <option value="" selected disabled>Select</option>
+            <option value="1">Programming</option>
+            <option value="2">Sales</option>
+            <option value="3">Food and beverages</option>
+            <option value="4">Robotics</option>
           </select>
         </label>
-        <button type="submit">Guardar datos</button>
+        <button type="submit">Save data</button>
       </form>
-      <h1>Librería escolar</h1>
-      <p>Libros disponibles para tu semestre</p>
+      <h1>School Bookstore</h1>
+      <p>Available books for your semester</p>
     </header>
 
     <div class="catalogo">
       <article class="producto" data-semestre="1">
-        <img src="imagenes/matematicas-primero.jpeg" alt="Portada de Pensamiento matemático 1">
-        <h3>PENSAMIENTO MATEMÁTICO 1 - $240</h3>
-        <button class="agregar" data-id="1" data-nombre="Pensamiento Matemático 1" data-precio="240" data-imagen="imagenes/matematicas-primero.jpeg">Agregar</button>
+        <img src="imagenes/matematicas-primero.jpeg" alt="Cover of Mathematical Thinking 1">
+        <h3>MATHEMATICAL THINKING 1 - $240</h3>
+        <button class="agregar" data-id="1" data-nombre="Mathematical Thinking 1" data-precio="240" data-imagen="imagenes/matematicas-primero.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="1">
-        <img src="imagenes/lengua-comunicacion-primero.jpeg" alt="Portada de Lengua y comunicación 1">
-        <h3>LENGUA Y COMUNICACIÓN 1 - $240</h3>
-        <button class="agregar" data-id="2" data-nombre="Lengua y Comunicación 1" data-precio="240" data-imagen="imagenes/lengua-comunicacion-primero.jpeg">Agregar</button>
+        <img src="imagenes/lengua-comunicacion-primero.jpeg" alt="Cover of Language and Communication 1">
+        <h3>LANGUAGE AND COMMUNICATION 1 - $240</h3>
+        <button class="agregar" data-id="2" data-nombre="Language and Communication 1" data-precio="240" data-imagen="imagenes/lengua-comunicacion-primero.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="1">
-        <img src="imagenes/ciencias-naturales-primero.jpeg" alt="Portada de Ciencias naturales y tecnología 1">
-        <h3>CIENCIAS NATURALES Y TECNOLOGÍA 1 - $240</h3>
-        <button class="agregar" data-id="3" data-nombre="Ciencias Naturales y Tecnología 1" data-precio="240" data-imagen="imagenes/ciencias-naturales-primero.jpeg">Agregar</button>
+        <img src="imagenes/ciencias-naturales-primero.jpeg" alt="Cover of Natural Sciences and Technology 1">
+        <h3>NATURAL SCIENCES AND TECHNOLOGY 1 - $240</h3>
+        <button class="agregar" data-id="3" data-nombre="Natural Sciences and Technology 1" data-precio="240" data-imagen="imagenes/ciencias-naturales-primero.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="1">
-        <img src="imagenes/humanidades-primero.jpeg" alt="Portada de Pensamiento filosófico y humanidades 1">
-        <h3>PENSAMIENTO FILOSÓFICO Y HUMANIDADES 1 - $240</h3>
-        <button class="agregar" data-id="4" data-nombre="Pensamiento Filosófico y Humanidades 1" data-precio="240" data-imagen="imagenes/humanidades-primero.jpeg">Agregar</button>
+        <img src="imagenes/humanidades-primero.jpeg" alt="Cover of Philosophical Thinking and Humanities 1">
+        <h3>PHILOSOPHICAL THINKING AND HUMANITIES 1 - $240</h3>
+        <button class="agregar" data-id="4" data-nombre="Philosophical Thinking and Humanities 1" data-precio="240" data-imagen="imagenes/humanidades-primero.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="1">
-        <img src="imagenes/ingles-primero.jpeg" alt="Portada de Boarding Pass 1">
-        <h3>INGLÉS 1 - $240</h3>
-        <button class="agregar" data-id="5" data-nombre="Inglés 1" data-precio="240" data-imagen="imagenes/ingles-primero.jpeg">Agregar</button>
+        <img src="imagenes/ingles-primero.jpeg" alt="Cover of Boarding Pass 1">
+        <h3>ENGLISH 1 - $240</h3>
+        <button class="agregar" data-id="5" data-nombre="English 1" data-precio="240" data-imagen="imagenes/ingles-primero.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="1">
-        <img src="imagenes/ciencias-sociales-primero.jpeg" alt="Portada de Ciencias sociales 1">
-        <h3>CIENCIAS SOCIALES 1 - $240</h3>
-        <button class="agregar" data-id="6" data-nombre="Ciencias Sociales 1" data-precio="240" data-imagen="imagenes/ciencias-sociales-primero.jpeg">Agregar</button>
+        <img src="imagenes/ciencias-sociales-primero.jpeg" alt="Cover of Social Sciences 1">
+        <h3>SOCIAL SCIENCES 1 - $240</h3>
+        <button class="agregar" data-id="6" data-nombre="Social Sciences 1" data-precio="240" data-imagen="imagenes/ciencias-sociales-primero.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="3">
-        <img src="imagenes/ingles-tercero.jpeg" alt="Portada de Boarding Pass 3 Plus">
-        <h3>INGLÉS III - BOARDING PASS 3 PLUS - $240</h3>
-        <button class="agregar" data-id="12" data-nombre="Inglés III - Boarding Pass 3 Plus" data-precio="240" data-imagen="imagenes/ingles-tercero.jpeg">Agregar</button>
+        <img src="imagenes/ingles-tercero.jpeg" alt="Cover of Boarding Pass 3 Plus">
+        <h3>ENGLISH III - BOARDING PASS 3 PLUS - $240</h3>
+        <button class="agregar" data-id="12" data-nombre="English III - Boarding Pass 3 Plus" data-precio="240" data-imagen="imagenes/ingles-tercero.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="3">
-        <img src="imagenes/pensamiento-matematico.jpeg" alt="Portada de Temas selectos de matemáticas 2">
-        <h3>PENSAMIENTO MATEMÁTICO - $240</h3>
-        <button class="agregar" data-id="7" data-nombre="Pensamiento Matemático" data-precio="240" data-imagen="imagenes/pensamiento-matematico.jpeg">Agregar</button>
+        <img src="imagenes/pensamiento-matematico.jpeg" alt="Cover of Selected Topics in Mathematics 2">
+        <h3>MATHEMATICAL THINKING - $240</h3>
+        <button class="agregar" data-id="7" data-nombre="Mathematical Thinking" data-precio="240" data-imagen="imagenes/pensamiento-matematico.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="3">
-        <img src="imagenes/ingles-v.jpeg" alt="Portada de Boarding Pass 5">
-        <h3>INGLÉS V - $240</h3>
-        <button class="agregar" data-id="8" data-nombre="Inglés V" data-precio="240" data-imagen="imagenes/ingles-v.jpeg">Agregar</button>
+        <img src="imagenes/ingles-v.jpeg" alt="Cover of Boarding Pass 5">
+        <h3>ENGLISH V - $240</h3>
+        <button class="agregar" data-id="8" data-nombre="English V" data-precio="240" data-imagen="imagenes/ingles-v.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="3">
-        <img src="imagenes/conciencia-historica.jpeg" alt="Portada de Conciencia Histórica I">
-        <h3>CONCIENCIA HISTÓRICA II - $240</h3>
-        <button class="agregar" data-id="9" data-nombre="Conciencia Histórica II" data-precio="240" data-imagen="imagenes/conciencia-historica.jpeg">Agregar</button>
+        <img src="imagenes/conciencia-historica.jpeg" alt="Cover of Historical Awareness I">
+        <h3>HISTORICAL AWARENESS II - $240</h3>
+        <button class="agregar" data-id="9" data-nombre="Historical Awareness II" data-precio="240" data-imagen="imagenes/conciencia-historica.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="3">
-        <img src="imagenes/energia-procesos.jpeg" alt="Portada de La energía en los procesos de la vida diaria">
-        <h3>LA ENERGÍA EN LOS PROCESOS DE LA VIDA DIARIA - $240</h3>
-        <button class="agregar" data-id="10" data-nombre="La energía en los procesos de la vida diaria" data-precio="240" data-imagen="imagenes/energia-procesos.jpeg">Agregar</button>
+        <img src="imagenes/energia-procesos.jpeg" alt="Cover of Energy in Daily Life Processes">
+        <h3>ENERGY IN DAILY LIFE PROCESSES - $240</h3>
+        <button class="agregar" data-id="10" data-nombre="Energy in Daily Life Processes" data-precio="240" data-imagen="imagenes/energia-procesos.jpeg">Add</button>
       </article>
 
       <article class="producto" data-semestre="3">
-        <img src="imagenes/aplicaciones-administracion.jpeg" alt="Portada de Aplicaciones de la Administración">
-        <h3>APLICACIONES DE LA ADMINISTRACIÓN - $250</h3>
-        <button class="agregar" data-id="11" data-nombre="Aplicaciones de la Administración" data-precio="250" data-imagen="imagenes/aplicaciones-administracion.jpeg">Agregar</button>
+        <img src="imagenes/aplicaciones-administracion.jpeg" alt="Cover of Management Applications">
+        <h3>MANAGEMENT APPLICATIONS - $250</h3>
+        <button class="agregar" data-id="11" data-nombre="Management Applications" data-precio="250" data-imagen="imagenes/aplicaciones-administracion.jpeg">Add</button>
       </article>
     </div>
     <p id="mensajeSemestre" class="mensaje-semestre" hidden>
-      Todavía no hay libros agregados para este semestre.
+      There are no books added for this semester yet.
     </p>
 
   <section class="carrito-panel">
-    <h2>Carrito</h2>
+    <h2>Cart</h2>
     <div id="listaCarrito"></div>
     <h3 id="total">Total: $0</h3>
     <div class="acciones-carrito">
-      <button id="vaciarCarrito">Vaciar carrito</button>
-      <button id="comprarCarrito" class="boton-comprar">Comprar</button>
+      <button id="vaciarCarrito">Empty cart</button>
+      <button id="comprarCarrito" class="boton-comprar">Buy</button>
     </div>
   </section>
   </main>
 
   <div id="modalPago" class="modal-pago" role="dialog" aria-modal="true" aria-labelledby="tituloPago" hidden>
     <section class="panel-pago" aria-labelledby="tituloPago">
-      <button type="button" id="cerrarModal" class="cerrar" aria-label="Cerrar">&times;</button>
-      <h2 id="tituloPago">Elige un método de pago</h2>
+      <button type="button" id="cerrarModal" class="cerrar" aria-label="Close">&times;</button>
+      <h2 id="tituloPago">Choose a payment method</h2>
       <p id="totalPagar">Total: $0</p>
       <div id="opcionesPago" class="opciones-pago">
-        <button type="button" class="metodo-pago" data-metodo="efectivo">Efectivo</button>
-        <button type="button" class="metodo-pago" data-metodo="transferencia">Transferencia</button>
-        <button type="button" class="metodo-pago" data-metodo="tarjeta">Tarjeta</button>
+        <button type="button" class="metodo-pago" data-metodo="efectivo">Cash</button>
+        <button type="button" class="metodo-pago" data-metodo="transferencia">Bank transfer</button>
+        <button type="button" class="metodo-pago" data-metodo="tarjeta">Card</button>
       </div>
       <section id="detallePago" hidden>
-        <button type="button" id="volverMetodos" class="volver-metodos">Volver a métodos de pago</button>
+        <button type="button" id="volverMetodos" class="volver-metodos">Back to payment methods</button>
         <h3 id="tituloMetodo"></h3>
         <p id="instruccionesPago"></p>
         <form id="formularioPago" hidden>
           <fieldset id="camposEfectivo" class="campos-pago" hidden disabled>
-            <label for="nombreEfectivo">Nombre completo</label>
+            <label for="nombreEfectivo">Full name</label>
             <input type="text" id="nombreEfectivo" autocomplete="name" required>
-            <label for="telefonoEfectivo">Teléfono de contacto</label>
+            <label for="telefonoEfectivo">Contact phone</label>
             <input type="tel" id="telefonoEfectivo" autocomplete="tel" required>
           </fieldset>
           <fieldset id="camposTransferencia" class="campos-pago" hidden disabled>
-            <label for="titularTransferencia">Nombre del titular de la cuenta</label>
+            <label for="titularTransferencia">Account holder name</label>
             <input type="text" id="titularTransferencia" autocomplete="name" required>
-            <label for="referenciaTransferencia">Folio o referencia de transferencia</label>
+            <label for="referenciaTransferencia">Transfer folio or reference</label>
             <input type="text" id="referenciaTransferencia" required>
           </fieldset>
           <fieldset id="camposTarjeta" class="campos-pago" hidden disabled>
-            <label for="nombreTarjeta">Nombre en la tarjeta</label>
+            <label for="nombreTarjeta">Name on card</label>
             <input type="text" id="nombreTarjeta" autocomplete="cc-name" required>
-            <label for="numTarjeta">Número de tarjeta</label>
+            <label for="numTarjeta">Card number</label>
             <input type="text" id="numTarjeta" inputmode="numeric" autocomplete="cc-number" maxlength="19" pattern="[0-9 ]{13,19}" required>
           </fieldset>
-          <button type="submit" id="btnPagarAhora">Confirmar pedido</button>
+          <button type="submit" id="btnPagarAhora">Confirm order</button>
         </form>
-        <p class="aviso-pago">Este sitio no procesa cobros; la librería confirmará el pago.</p>
+        <p class="aviso-pago">This site does not process payments; the bookstore will confirm the payment.</p>
       </section>
       <section id="ticketCompra" class="ticket-compra" aria-labelledby="tituloTicket" hidden>
-        <h3 id="tituloTicket">Comprobante de pedido</h3>
+        <h3 id="tituloTicket">Order receipt</h3>
         <p><strong>Folio:</strong> <span id="folioTicket"></span></p>
-        <p><strong>Fecha:</strong> <span id="fechaTicket"></span></p>
-        <p><strong>Método de pago:</strong> <span id="metodoTicket"></span></p>
-        <p id="datosClienteTicket" hidden><strong>Datos:</strong> <span id="detalleClienteTicket"></span></p>
-        <h4>Libros incluidos</h4>
+        <p><strong>Date:</strong> <span id="fechaTicket"></span></p>
+        <p><strong>Payment method:</strong> <span id="metodoTicket"></span></p>
+        <p id="datosClienteTicket" hidden><strong>Details:</strong> <span id="detalleClienteTicket"></span></p>
+        <h4>Included books</h4>
         <ul id="librosTicket"></ul>
         <p><strong>Total:</strong> <span id="totalTicket"></span></p>
-        <p class="aviso-ticket">Presenta este comprobante al recoger tus libros. El personal verificará el pedido y el estado del pago antes de entregarlos.</p>
+        <p class="aviso-ticket">Show this receipt when picking up your books. Staff will verify the order and payment status before delivering them.</p>
         <p id="estadoPagoTicket" class="aviso-pago"></p>
         <div class="acciones-ticket">
-          <button type="button" id="cerrarTicket">Cerrar</button>
+          <button type="button" id="cerrarTicket">Close</button>
         </div>
       </section>
     </section>
   </div>
 
   <script src="inicio.js"></script>
+  <script src="pago.js"></script>
+</body>
+</html>
   <script src="pago.js"></script>
 </body>
 </html>
