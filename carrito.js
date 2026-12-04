@@ -1,7 +1,3 @@
-// Archivo: carrito.js
-// Proyecto: Tienda de Libros
-// Para qué sirve: Controla el carrito de compras. Agrega libros, los elimina, calcula el total y guarda lo que el usuario eligió.
-// Integrantes: Merari Martinez -
 function obtenerCarrito() {
   try {
     const carrito = JSON.parse(localStorage.getItem("carrito") || "[]");
@@ -64,7 +60,7 @@ function mostrarCarrito() {
     const eliminar = document.createElement("button");
     eliminar.type = "button";
     eliminar.className = "boton-eliminar";
-    eliminar.textContent = "Eliminar";
+    eliminar.textContent = "Delete";
     eliminar.addEventListener("click", () => {
       const carritoActualizado = obtenerCarrito()
         .filter(item => item.id !== producto.id);
@@ -91,6 +87,10 @@ document.querySelectorAll(".agregar").forEach(boton => {
 
 document.getElementById("vaciarCarrito").addEventListener("click", () => {
   localStorage.removeItem("carrito");
+  mostrarCarrito();
+});
+
+mostrarCarrito();
   mostrarCarrito();
 });
 
