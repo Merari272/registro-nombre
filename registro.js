@@ -1,10 +1,8 @@
-// Archivo: registro.js
-// Proyecto: Tienda de Libros
-// Para qué sirve: Valida los datos del registro de un usuario nuevo y guarda su cuenta para que pueda iniciar sesión después.
-// Integrantes: Merari Martinez -
-const formularioRegistro = document.getElementById("registroForm");
-formularioRegistro.addEventListener("submit", function(event) {
+const formulario = document.getElementById("registroForm");
+
+formulario.addEventListener("submit", function(event) {
     event.preventDefault();
+
     const nombre = document.getElementById("nombre").value.trim();
     const apellidoP = document.getElementById("apellidoP").value.trim();
     const apellidoM = document.getElementById("apellidoM").value.trim();
@@ -15,46 +13,32 @@ formularioRegistro.addEventListener("submit", function(event) {
     const password = document.getElementById("password").value;
     const confirmar = document.getElementById("confirmar").value;
 
-    if (!semestre || !turno || !especialidad) {
-        alert("Selecciona tu semestre, turno y especialidad.");
+    if (password !== confirmar) {
+        alert("Passwords do not match.");
         return;
     }
 
-    // Validar contraseñas
-    if (password !== confirmar) {
-        alert("Las contraseñas no coinciden.");
+    const usuarios = JSON.parse(localStorage.getItem("usuarios") || "[]");
+
+    const usuarioExiste = usuarios.find(usuario => usuario.control === control);
+    if (usuarioExiste) {
+        alert("This control number is already registered.");
         return;
     }
-    if (password.length < 8) {
-        alert("La contraseña debe tener al menos 8 caracteres.");
-        return;
-        }
-     // Obtener usuarios existentes
-    const usuarios = JSON.parse(
-        localStorage.getItem("usuarios") || "[]"
-    );
-    // Verificar duplicados
-    const existe = usuarios.some(usuario =>
-        usuario.control === control
-    );
-    if (existe) {
-        alert("El número de control ya está registrado.");
-        return;
-    }
-    // Crear nuevo usuario
-    const nuevoUsuario = {
-        nombre: nombre,
-        apellidoP: apellidoP,
-        apellidoM: apellidoM,
-        control: control,
-        semestre: semestre,
-        turno: turno,
-        especialidad: especialidad,
-        password: password
-    };
-    usuarios.push(nuevoUsuario);
-    // Guardar en localStorage
+
+    usuarios.push({
+        nombre,
+        apellidoP,
+        apellidoM,
+        control,
+        semestre,
+        turno,
+        especialidad,
+        password
+    });
+
     localStorage.setItem("usuarios", JSON.stringify(usuarios));
-    alert("¡Registro exitoso!");
+
+    alert("Account created successfully. Now you can log in.");
     window.location.href = "login.html";
 });
