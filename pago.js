@@ -1,7 +1,3 @@
-// Archivo: pago.js
-// Proyecto: Tienda de Libros
-// Para qué sirve: Controla el proceso de pago. Calcula el total final, valida los datos de pago y confirma la compra.
-// Integrantes: Merari Martinez -
 const modalPago = document.getElementById("modalPago");
 const opcionesPago = document.getElementById("opcionesPago");
 const detallePago = document.getElementById("detallePago");
@@ -21,11 +17,11 @@ function limpiarFormularioPago() {
 
 document.getElementById("comprarCarrito").addEventListener("click", () => {
   if (obtenerCarrito().length === 0) {
-    alert("Tu carrito está vacío.");
+    alert("Your cart is empty.");
     return;
   }
 
-  document.getElementById("tituloPago").textContent = "Elige un método de pago";
+  document.getElementById("tituloPago").textContent = "Choose a payment method";
   document.getElementById("totalPagar").textContent =
     document.getElementById("total").textContent;
   limpiarFormularioPago();
@@ -50,14 +46,14 @@ document.querySelectorAll(".metodo-pago").forEach(boton => {
   boton.addEventListener("click", () => {
     const metodo = boton.dataset.metodo;
     const nombres = {
-      efectivo: "Efectivo",
-      transferencia: "Transferencia",
-      tarjeta: "Tarjeta"
+      efectivo: "Cash",
+      transferencia: "Bank transfer",
+      tarjeta: "Card"
     };
     const instrucciones = {
-      efectivo: "Paga en efectivo al recoger tu pedido. Déjanos un teléfono para coordinar la entrega.",
-      transferencia: "Ingresa el nombre del titular y el folio o referencia. No escribas claves ni contraseñas bancarias.",
-      tarjeta: "Ingresa los datos de tu tarjeta. La librería debe verificar el pago."
+      efectivo: "Pay in cash when picking up your order. Leave us a phone number to arrange delivery.",
+      transferencia: "Enter the account holder name and the folio or reference. Do not write bank passwords or codes.",
+      tarjeta: "Enter your card details. The bookstore must verify the payment."
     };
 
     metodoPagoSeleccionado = metodo;
@@ -84,14 +80,14 @@ document.getElementById("volverMetodos").addEventListener("click", () => {
 
 function mostrarTicket(carrito, metodo) {
   const nombresMetodos = {
-    efectivo: "Efectivo",
-    transferencia: "Transferencia",
-    tarjeta: "Tarjeta"
+    efectivo: "Cash",
+    transferencia: "Bank transfer",
+    tarjeta: "Card"
   };
   const estadosPago = {
-    efectivo: "Pago pendiente al recoger los libros.",
-    transferencia: "Transferencia pendiente de revisión por la librería.",
-    tarjeta: "El pago con tarjeta no se procesó en este sitio; la librería debe confirmarlo."
+    efectivo: "Payment pending when picking up the books.",
+    transferencia: "Transfer pending review by the bookstore.",
+    tarjeta: "Card payment was not processed on this site; the bookstore must confirm it."
   };
   const datosCliente = {
     efectivo: [
@@ -120,13 +116,13 @@ function mostrarTicket(carrito, metodo) {
   });
 
   document.getElementById("folioTicket").textContent = folio;
-  document.getElementById("fechaTicket").textContent = new Date().toLocaleString("es-MX");
+  document.getElementById("fechaTicket").textContent = new Date().toLocaleString("en-US");
   document.getElementById("metodoTicket").textContent = nombresMetodos[metodo];
   document.getElementById("detalleClienteTicket").textContent = datosCliente[metodo];
   document.getElementById("datosClienteTicket").hidden = !datosCliente[metodo];
   document.getElementById("totalTicket").textContent = `$${total}`;
   document.getElementById("estadoPagoTicket").textContent = estadosPago[metodo];
-  document.getElementById("tituloPago").textContent = "Comprobante de pedido";
+  document.getElementById("tituloPago").textContent = "Order receipt";
   opcionesPago.hidden = true;
   detallePago.hidden = true;
   ticketCompra.hidden = false;
@@ -137,14 +133,14 @@ formularioPago.addEventListener("submit", event => {
   if (metodoPagoSeleccionado === "tarjeta") {
     const numeroTarjeta = document.getElementById("numTarjeta").value.replace(/\s/g, "");
     if (numeroTarjeta.length !== 16) {
-      alert("Ingresa un número de tarjeta de 16 dígitos.");
+      alert("Enter a 16-digit card number.");
       return;
     }
   }
 
   const carrito = obtenerCarrito();
   if (carrito.length === 0) {
-    alert("Tu carrito está vacío.");
+    alert("Your cart is empty.");
     cerrarModalPago();
     return;
   }
