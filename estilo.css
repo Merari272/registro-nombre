@@ -1,7 +1,3 @@
-/* Archivo: estilo.css */
-/* Proyecto: Tienda de Libros */
-/* Para qué sirve: Tiene todos los estilos y colores de la tienda. Aquí se define cómo se ven los botones, los libros, el menú y las páginas. */
-/* Integrantes: Merari Martinez */
 body {
     background: linear-gradient(135deg, #d773eb, #5bdbec);
     min-height: 100vh;
